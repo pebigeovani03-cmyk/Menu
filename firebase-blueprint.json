@@ -1,0 +1,107 @@
+{
+  "entities": {
+    "Menu": {
+      "title": "Menu",
+      "description": "A user-owned dynamic menu container with metadata and an optional shareable/access link.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Display title of the menu (1-80 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Optional short description of the menu (0-300 chars)."
+        },
+        "accessLink": {
+          "type": "string",
+          "description": "Optional URL embedded to access or share the menu externally (0-500 chars)."
+        },
+        "themeTag": {
+          "type": "string",
+          "enum": ["WARM", "FRESH", "BOLD", "MINIMAL"],
+          "description": "Visual accent tag for the menu card."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "title", "description", "accessLink", "themeTag", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "An individual item inside a menu with category, optional price label, availability, and embedded access link.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "menuId": {
+          "type": "string",
+          "description": "Parent Menu document ID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the menu item (1-100 chars)."
+        },
+        "description": {
+          "type": "string",
+          "description": "Short details or notes for the item (0-300 chars)."
+        },
+        "category": {
+          "type": "string",
+          "description": "Category label (1-40 chars)."
+        },
+        "priceLabel": {
+          "type": "string",
+          "description": "Optional price or badge text (0-40 chars)."
+        },
+        "accessLink": {
+          "type": "string",
+          "description": "Optional URL embedded to access this menu item (0-500 chars)."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether the menu item is currently active/available."
+        },
+        "sortOrder": {
+          "type": "integer",
+          "description": "Display ordering index (0-1000000)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (clients must submit FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (clients must submit FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "menuId", "name", "description", "category", "priceLabel", "accessLink", "available", "sortOrder", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/menus/{menuId}": {
+      "schema": { "$ref": "#/entities/Menu" },
+      "description": "User-owned dynamic menus."
+    },
+    "/users/{userId}/menus/{menuId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Items belonging to a specific user-owned menu."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MenuKu",
+  "description": "Aplikasi menu dinamis untuk membuat, mengedit, menghapus item menu, dan menyematkan tautan akses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

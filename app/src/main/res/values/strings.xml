@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">MenuKu</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="sign_out">Keluar</string>
+    <string name="auth_tagline">Kelola menu dinamis, edit item seketika, dan sisipkan tautan akses di setiap item.</string>
+    <string name="create_first_menu">Buat Menu Pertama</string>
+    <string name="add_item">Tambah Item</string>
+    <string name="add_menu">Buat Menu</string>
+    <string name="edit_menu">Edit Menu</string>
+    <string name="delete_menu">Hapus Menu</string>
+    <string name="edit_item">Edit Item</string>
+    <string name="delete_item">Hapus Item</string>
+    <string name="open_link">Buka Tautan</string>
+    <string name="copy_link">Salin Tautan</string>
+    <string name="share_menu">Bagikan Menu</string>
+    <string name="insert_link_menu">Sisipkan Tautan Menu</string>
+    <string name="cd_hero_banner">Ilustrasi papan menu digital dengan tautan akses</string>
+    <string name="cd_open_link">Buka tautan eksternal</string>
+    <string name="cd_copy_link">Salin tautan ke papan klip</string>
+    <string name="cd_edit_menu">Edit detail menu</string>
+    <string name="cd_delete_menu">Hapus menu ini</string>
+    <string name="cd_edit_item">Edit item menu</string>
+    <string name="cd_delete_item">Hapus item menu</string>
+    <string name="cd_share_menu">Bagikan daftar menu dan tautan</string>
+    <string name="cd_sign_out">Keluar dari akun</string>
+    <string name="cd_clear_search">Hapus pencarian</string>
+</resources>
